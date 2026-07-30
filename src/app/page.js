@@ -1,3 +1,5 @@
+import PortfolioAnimations from "./PortfolioAnimations";
+
 export default function Home() {
   const profileImage =
     "https://ik.imagekit.io/dsnojmqf9/ChatGPT%20Image%20May%204,%202026,%2009_10_26%20PM.png";
@@ -138,6 +140,7 @@ export default function Home() {
 
   return (
     <main
+      data-portfolio
       style={{
         minHeight: "100vh",
         background:
@@ -148,29 +151,10 @@ export default function Home() {
         overflow: "hidden",
       }}
     >
-      <style>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-18px); }
-        }
-
-        @keyframes fadeUp {
-          from { opacity: 0; transform: translateY(30px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes glow {
-          0%, 100% { box-shadow: 0 0 35px rgba(59, 130, 246, 0.4); }
-          50% { box-shadow: 0 0 70px rgba(14, 165, 233, 0.8); }
-        }
-
-        @keyframes marquee {
-          from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
-        }
-      `}</style>
+      <PortfolioAnimations />
 
       <section
+        data-hero
         style={{
           maxWidth: 1200,
           margin: "0 auto",
@@ -179,11 +163,11 @@ export default function Home() {
           gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
           gap: 50,
           alignItems: "center",
-          animation: "fadeUp 0.9s ease forwards",
         }}
       >
         <div>
           <p
+            data-hero-item
             style={{
               color: "#93c5fd",
               fontSize: 16,
@@ -196,6 +180,7 @@ export default function Home() {
           </p>
 
           <h1
+            data-hero-item
             style={{
               fontSize: "clamp(44px, 7vw, 78px)",
               lineHeight: 1,
@@ -216,6 +201,7 @@ export default function Home() {
           </h1>
 
           <p
+            data-hero-item
             style={{
               marginTop: 24,
               fontSize: 18,
@@ -230,6 +216,7 @@ export default function Home() {
           </p>
 
           <div
+            data-hero-item
             style={{
               display: "flex",
               gap: 14,
@@ -360,13 +347,13 @@ export default function Home() {
           }}
         >
           <div
+            data-profile
             style={{
               width: 330,
               height: 430,
               borderRadius: 36,
               padding: 8,
               background: "linear-gradient(135deg, #60a5fa, #22d3ee)",
-              animation: "float 4s ease-in-out infinite, glow 3s infinite",
             }}
           >
             <img
@@ -384,6 +371,7 @@ export default function Home() {
       </section>
 
       <section
+        data-reveal-group
         style={{
           maxWidth: 1200,
           margin: "0 auto",
@@ -421,6 +409,7 @@ export default function Home() {
           ].map((item) => (
             <div
               key={item.label}
+              data-reveal
               style={{
                 padding: 24,
                 borderRadius: 24,
@@ -489,11 +478,11 @@ export default function Home() {
         }}
       >
         <div
+          data-marquee
           style={{
             display: "flex",
             gap: 28,
             width: "max-content",
-            animation: "marquee 22s linear infinite",
           }}
         >
           {[...frameworks, ...frameworks].map((item, index) => (
@@ -539,18 +528,22 @@ export default function Home() {
       </section>
 
       <section
+        data-reveal-group
         style={{
           maxWidth: 1200,
           margin: "0 auto",
           padding: "40px 24px",
         }}
       >
-        <h2 style={{ fontSize: 40, marginBottom: 24 }}>Technical Skills</h2>
+        <h2 data-reveal style={{ fontSize: 40, marginBottom: 24 }}>
+          Technical Skills
+        </h2>
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
           {skills.map((skill) => (
             <span
               key={skill}
+              data-reveal
               style={{
                 padding: "12px 18px",
                 borderRadius: 999,
@@ -568,13 +561,16 @@ export default function Home() {
 
       <section
         id="experience"
+        data-reveal-group
         style={{
           maxWidth: 1200,
           margin: "0 auto",
           padding: "60px 24px 90px",
         }}
       >
-        <h2 style={{ fontSize: 40, marginBottom: 30 }}>Work Experience</h2>
+        <h2 data-reveal style={{ fontSize: 40, marginBottom: 30 }}>
+          Work Experience
+        </h2>
 
         <div
           style={{
@@ -586,6 +582,7 @@ export default function Home() {
           {experiences.map((item, index) => (
             <a
               key={index}
+              data-reveal
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
@@ -596,7 +593,6 @@ export default function Home() {
                 border: "1px solid rgba(255,255,255,0.12)",
                 backdropFilter: "blur(18px)",
                 transition: "0.3s ease",
-                animation: `fadeUp ${0.6 + index * 0.12}s ease forwards`,
                 textDecoration: "none",
                 color: "white",
                 display: "block",
