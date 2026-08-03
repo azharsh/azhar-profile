@@ -4,8 +4,8 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  basePath: "/azhar-porto",
-  assetPrefix: "/azhar-porto/",
+  basePath: "/azhar-profile",
+  assetPrefix: "/azhar-profile/",
 };
 
 export default nextConfig;
