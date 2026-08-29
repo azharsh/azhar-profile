@@ -1,4 +1,5 @@
 import PortfolioAnimations from "./PortfolioAnimations";
+import Link from "next/link";
 
 export default function Home() {
   const profileImage =
@@ -252,6 +253,21 @@ export default function Home() {
             >
               View Experience
             </a>
+
+            <Link
+              href="/projects"
+              style={{
+                padding: "14px 24px",
+                borderRadius: 999,
+                border: "1px solid rgba(103,232,249,0.45)",
+                background: "rgba(6,182,212,0.12)",
+                color: "#cffafe",
+                textDecoration: "none",
+                fontWeight: 800,
+              }}
+            >
+              My Applications
+            </Link>
 
             <div
               style={{

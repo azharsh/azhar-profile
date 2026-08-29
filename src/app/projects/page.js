@@ -1,0 +1,126 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { collection, getDocs, orderBy, query } from "firebase/firestore";
+import { db } from "@/firebase/firebaseConfig";
+import styles from "./projects.module.css";
+
+export default function ProjectsPage() {
+  const [projects, setProjects] = useState([]);
+  const [status, setStatus] = useState("loading");
+
+  useEffect(() => {
+    let isActive = true;
+
+    async function loadProjects() {
+      try {
+        const projectQuery = query(
+          collection(db, "project"),
+          orderBy("createdAt", "desc"),
+        );
+        const snapshot = await getDocs(projectQuery);
+
+        if (isActive) {
+          setProjects(
+            snapshot.docs.map((document) => ({
+              id: document.id,
+              ...document.data(),
+            })),
+          );
+          setStatus("success");
+        }
+      } catch (error) {
+        console.error("Failed to load projects from Firestore:", error);
+        if (isActive) {
+          setStatus("error");
+        }
+      }
+    }
+
+    loadProjects();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
+  return (
+    <main className={styles.page}>
+      <div className={styles.glow} aria-hidden="true" />
+
+      <header className={styles.header}>
+        <Link href="/" className={styles.backLink}>
+          <span aria-hidden="true">&larr;</span> Back to portfolio
+        </Link>
+
+        <p className={styles.eyebrow}>SELECTED WORK</p>
+        <h1>Applications I&apos;ve built.</h1>
+        <p className={styles.intro}>
+          A growing collection of digital products I&apos;ve designed and
+          developed for real-world ideas and businesses.
+        </p>
+      </header>
+
+      <section className={styles.content} aria-live="polite">
+        {status === "loading" && (
+          <div className={styles.grid} aria-label="Loading applications">
+            <div className={`${styles.card} ${styles.skeleton}`}>
+              <div className={styles.skeletonLogo} />
+              <div className={styles.skeletonLine} />
+              <div className={styles.skeletonText} />
+              <div className={styles.skeletonTextShort} />
+            </div>
+          </div>
+        )}
+
+        {status === "error" && (
+          <div className={styles.message}>
+            <h2>Applications could not be loaded.</h2>
+            <p>Please refresh the page or try again in a moment.</p>
+          </div>
+        )}
+
+        {status === "success" && projects.length === 0 && (
+          <div className={styles.message}>
+            <h2>No applications yet.</h2>
+            <p>New projects will appear here soon.</p>
+          </div>
+        )}
+
+        {status === "success" && projects.length > 0 && (
+          <div className={styles.grid}>
+            {projects.map((project) => (
+              <article className={styles.card} key={project.id}>
+                <div className={styles.cardTop}>
+                  <div className={styles.logoWrap}>
+                    <img
+                      src={project.logo}
+                      alt={`${project.name} logo`}
+                      className={styles.logo}
+                    />
+                  </div>
+                  <span className={styles.number}>PROJECT / {project.id}</span>
+                </div>
+
+                <div className={styles.cardBody}>
+                  <h2>{project.name}</h2>
+                  <p>{project.description}</p>
+                </div>
+
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.visitLink}
+                >
+                  Visit website 
+                </a>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
