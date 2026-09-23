@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Home() {
   const profileImage =
-    "https://ik.imagekit.io/dsnojmqf9/ChatGPT%20Image%20May%204,%202026,%2009_10_26%20PM.png";
+    "https://ik.imgkit.net/dsnojmqf9/ChatGPT%20Image%20May%204,%202026,%2009_10_26%20PM.png";
 
 
   const skills = [
@@ -63,7 +63,7 @@ export default function Home() {
       period: "Mar 2025 – Present",
       url: "https://web.clicks.realestate/",
       project: "Clicks App",
-      logo: "https://ik.imagekit.io/dsnojmqf9/Screenshot%202026-05-05%20at%2018.18.02.png",
+      logo: "https://ik.imgkit.net/dsnojmqf9/Screenshot%202026-05-05%20at%2018.18.02.png",
       projectDesc:
         "Property marketplace mobile app and web platform for selling, renting, buying, and investing in property across Singapore, Malaysia, Thailand, Indonesia, Australia, and the US.",
       desc:
@@ -76,7 +76,7 @@ export default function Home() {
       period: "Feb 2024 – Mar 2025",
       url: "https://ist.id/",
       project: "Hibank",
-      logo: "https://ik.imagekit.io/dsnojmqf9/Screenshot%202026-05-05%20at%2018.18.10.png",
+      logo: "https://ik.imgkit.net/dsnojmqf9/Screenshot%202026-05-05%20at%2018.18.10.png",
       projectDesc:
         "Digital banking application for Hibank, a subsidiary of BNI.",
       desc:
@@ -89,7 +89,7 @@ export default function Home() {
       period: "Aug 2019 – Jan 2022",
       url: "https://amartha.com/",
       project: "Amartha Mobile App",
-      logo: "https://ik.imagekit.io/dsnojmqf9/Screenshot%202026-05-05%20at%2018.18.42.png",
+      logo: "https://ik.imgkit.net/dsnojmqf9/Screenshot%202026-05-05%20at%2018.18.42.png",
       projectDesc:
         "Mobile application for a P2P lending platform focused on supporting micro-entrepreneurs across Indonesia.",
       desc:
@@ -104,7 +104,7 @@ export default function Home() {
       project: "BMoney",
       projectDesc:
         "Investment and mutual fund management application.",
-      logo: "https://ik.imagekit.io/dsnojmqf9/Screenshot%202026-05-05%20at%2018.18.31.png",
+      logo: "https://ik.imgkit.net/dsnojmqf9/Screenshot%202026-05-05%20at%2018.18.31.png",
       desc:
         "Conducted mobile technology R&D and developed new features for the BMoney investment app.",
       tech: "Android, Kotlin, Flutter",
@@ -117,7 +117,7 @@ export default function Home() {
       project: "Smile",
       projectDesc:
         "Internal finance, accounting, and investment management web application.",
-      logo: "https://ik.imagekit.io/dsnojmqf9/Screenshot%202026-05-05%20at%2018.18.16.png",
+      logo: "https://ik.imgkit.net/dsnojmqf9/Screenshot%202026-05-05%20at%2018.18.16.png",
       desc:
         "Developed new website features and internal REST APIs for company operations.",
       tech: "Node.js, Oracle DB, PHP, PostgreSQL, Vue.js",
@@ -128,7 +128,7 @@ export default function Home() {
       period: "Aug 2022 – Aug 2023",
       url: "https://www.detrack.com/",
       project: "Elastic Route",
-      logo: "https://ik.imagekit.io/dsnojmqf9/Screenshot%202026-05-05%20at%2018.18.23.png",
+      logo: "https://ik.imgkit.net/dsnojmqf9/Screenshot%202026-05-05%20at%2018.18.23.png",
       projectDesc:
         "Route optimization and delivery management application.",
       desc:
