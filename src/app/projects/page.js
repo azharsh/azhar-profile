@@ -6,6 +6,17 @@ import { collection, getDocs, orderBy, query } from "firebase/firestore";
 import { db } from "@/firebase/firebaseConfig";
 import styles from "./projects.module.css";
 
+const featuredProjects = [
+  {
+    id: "catquest",
+    name: "CatQuest",
+    description:
+      "Discover neighborhood cats, save each encounter to your collection, and explore sightings shared by the community.",
+    logo: "https://ik.imgkit.net/dsnojmqf9/Whisker%20Wayfinder%20Cat%20Pin.png",
+    detailPage: "/projects/catquest",
+  },
+];
+
 export default function ProjectsPage() {
   const [projects, setProjects] = useState([]);
   const [status, setStatus] = useState("loading");
@@ -22,11 +33,17 @@ export default function ProjectsPage() {
         const snapshot = await getDocs(projectQuery);
 
         if (isActive) {
-          setProjects(
-            snapshot.docs.map((document) => ({
+          const savedProjects = snapshot.docs.map((document) => ({
               id: document.id,
               ...document.data(),
-            })),
+            }));
+          const savedCatQuest = savedProjects.some(
+            (project) => project.id === "catquest" || project.slug === "catquest",
+          );
+          setProjects(
+            savedCatQuest
+              ? savedProjects
+              : [...featuredProjects, ...savedProjects],
           );
           setStatus("success");
         }
@@ -81,13 +98,6 @@ export default function ProjectsPage() {
           </div>
         )}
 
-        {status === "success" && projects.length === 0 && (
-          <div className={styles.message}>
-            <h2>No applications yet.</h2>
-            <p>New projects will appear here soon.</p>
-          </div>
-        )}
-
         {status === "success" && projects.length > 0 && (
           <div className={styles.grid}>
             {projects.map((project) => (
@@ -108,14 +118,20 @@ export default function ProjectsPage() {
                   <p>{project.description}</p>
                 </div>
 
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.visitLink}
-                >
-                  Visit website 
-                </a>
+                {project.detailPage ? (
+                  <Link href={project.detailPage} className={styles.visitLink}>
+                    Visit website <span aria-hidden="true">↗</span>
+                  </Link>
+                ) : (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.visitLink}
+                  >
+                    Visit website <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </article>
             ))}
           </div>
