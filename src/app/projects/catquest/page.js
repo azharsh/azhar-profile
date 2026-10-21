@@ -4,8 +4,9 @@ import styles from "./catquest.module.css";
 const iconUrl =
   "https://ik.imgkit.net/dsnojmqf9/Whisker%20Wayfinder%20Cat%20Pin.png";
 const qrCodeUrl =
-  "https://ik.imgkit.net/dsnojmqf9/Screenshot%202026-10-17%20at%2005.41.07.png";
-const downloadUrl = "https://betadrop.app/i/Zbih8R";
+  "https://ik.imagekit.io/dsnojmqf9/QR%20Code.png";
+const downloadUrl =
+  "https://drive.google.com/file/d/1hT-vjca--y3dbnGe2-ggWVgNK_XDYyD3/view?usp=sharing";
 
 const features = [
   {
