@@ -201,6 +201,7 @@ export default function CatQuestPage() {
       <footer className={styles.footer}>
         <Link href="/projects"><span aria-hidden="true">←</span> Back to all projects</Link>
         <span>Made for the curious, and the cats they meet.</span>
+        <Link href="/projects/catquest/privacy">Privacy policy</Link>
       </footer>
     </main>
   );

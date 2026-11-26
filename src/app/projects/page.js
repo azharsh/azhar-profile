@@ -2,7 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { collection, getDocs, orderBy, query } from "firebase/firestore";
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  orderBy,
+  query,
+  setDoc,
+} from "firebase/firestore";
 import { db } from "@/firebase/firebaseConfig";
 import styles from "./projects.module.css";
 
@@ -17,6 +25,15 @@ const featuredProjects = [
   },
 ];
 
+const kinoraProject = {
+  name: "KINORA",
+  description:
+    "KINORA adalah media berita digital Indonesia untuk generasi modern yang ingin selalu mengikuti perkembangan terkini melalui informasi yang cepat, mudah dipahami, relevan, dan terpercaya.",
+  logo: "https://ik.imagekit.io/dsnojmqf9/KINORA%20Playmark%20Logo.png?updatedAt=1794119957261",
+  url: "https://kinora.web.id/",
+  slug: "kinora",
+};
+
 export default function ProjectsPage() {
   const [projects, setProjects] = useState([]);
   const [status, setStatus] = useState("loading");
@@ -26,6 +43,16 @@ export default function ProjectsPage() {
 
     async function loadProjects() {
       try {
+        const kinoraRef = doc(db, "project", "kinora");
+        const kinoraSnapshot = await getDoc(kinoraRef);
+
+        if (!kinoraSnapshot.exists()) {
+          await setDoc(kinoraRef, {
+            ...kinoraProject,
+            createdAt: new Date(),
+          });
+        }
+
         const projectQuery = query(
           collection(db, "project"),
           orderBy("createdAt", "desc"),
