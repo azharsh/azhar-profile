@@ -2,7 +2,7 @@ export const COURSE = {
   id: "nextjs-firebase-ai",
   name: "AI Website Development dengan Next.js dan Firebase",
   description: "Bangun website modern dengan Next.js, Firebase, dan AI melalui panduan praktik bertahap.",
-  price: process.env.COURSE_PRICE_IDR ? Number(process.env.COURSE_PRICE_IDR) : 50000,
+  price: 250000,
   currency: "IDR",
   freePercent: Math.min(100, Math.max(0, Number(process.env.COURSE_FREE_PERCENT || 50))),
   modules: Array.from({ length: 12 }, (_, index) => ({
