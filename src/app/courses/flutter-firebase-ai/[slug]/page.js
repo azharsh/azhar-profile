@@ -4,12 +4,50 @@ import { FLUTTER_COURSE, getFlutterLesson, isFlutterLessonFree } from "@/lib/flu
 import { FLUTTER_COURSE_CONTENT } from "@/lib/flutter-course-content";
 import { formatPrice } from "@/lib/course";
 import { firestore, requestUser } from "@/lib/server";
-import LessonProgress from "@/app/kursus/LessonProgress";
 import styles from "../course.module.css";
 export default async function LessonPage({params}) {
   const {slug}=await params; const result=getFlutterLesson(slug);
   if(!result)return <main className={styles.page}><h1>Pelajaran tidak ditemukan</h1><Link href="/courses/flutter-firebase-ai">Kembali ke course</Link></main>;
-  const {moduleIndex,lessonIndex,lesson,module}=result; let unlocked=isFlutterLessonFree(moduleIndex,lessonIndex);
+  const {moduleIndex,lessonIndex,lesson,module}=result; let unlocked=isFlutterLessonFree(moduleIndex);
   if(!unlocked){const jar=await cookies();const user=await requestUser({cookies:jar,headers:new Headers()});if(user){const access=await firestore("GET",`/courseAccess/${user.uid}_${FLUTTER_COURSE.id}`);unlocked=access.values.isPremium===true||access.values.isPremium==="true"||access.values.accessGranted===true||access.values.accessGranted==="true";}}
-  return <main className={styles.page}><nav className={styles.nav}><Link href="/courses/flutter-firebase-ai">← Kembali ke course</Link></nav><article className={styles.curriculum}><span className={styles.eyebrow}>{unlocked?module.title:"PREMIUM • TERKUNCI"}</span><h1>{lesson.title}</h1><p>{lesson.description}</p>{unlocked?<div className={styles.module}><p>{FLUTTER_COURSE_CONTENT[lesson.id]}</p><LessonProgress lessonId={lesson.id} courseId={FLUTTER_COURSE.id}/></div>:<aside className={styles.card}><h2>Pelajaran premium</h2><p>Pelajaran ini mencakup panduan praktik lengkap dan prompt AI. Materi akan tersedia setelah pembayaran course diverifikasi.</p><strong>{formatPrice()}</strong><Link className={styles.primary} href="/courses/flutter-firebase-ai">Beli Full Course</Link></aside>}</article></main>;
+  return <main className={styles.page}><nav className={styles.nav}><Link href="/courses/flutter-firebase-ai">← Kembali ke course</Link></nav><article className={styles.curriculum}><span className={styles.eyebrow}>{unlocked?`MODUL ${moduleIndex + 1} • ${module.title}`:"PREMIUM • TERKUNCI"}</span><h1>{lesson.title}</h1><p>{lesson.description}</p>{unlocked?<div className={styles.lessonContent} dangerouslySetInnerHTML={{__html: renderLessonContent(FLUTTER_COURSE_CONTENT[lesson.id])}}/>:<aside className={styles.card}><h2>Pelajaran premium</h2><p>Materi implementasi lengkap tersedia setelah pembayaran course diverifikasi.</p><strong>{formatPrice()}</strong><Link className={styles.primary} href="/courses/flutter-firebase-ai">Beli Full Course</Link></aside>}</article></main>;
+}
+
+function renderLessonContent(content) {
+  let inCode = false;
+  let code = [];
+  return content.split("\n").map((line) => {
+    if (line.startsWith("```")) {
+      if (inCode) {
+        const block = `<pre><code>${escapeHtml(code.join("\n"))}</code></pre>`;
+        code = [];
+        inCode = false;
+        return block;
+      }
+      inCode = true;
+      return "";
+    }
+    if (inCode) {
+      code.push(line);
+      return "";
+    }
+    if (line.startsWith("## ")) return `<h2>${escapeHtml(line.slice(3))}</h2>`;
+    if (line.startsWith("**") && line.endsWith("**")) return `<h3>${escapeHtml(line.slice(2, -2))}</h3>`;
+    if (line.startsWith("> ")) return `<blockquote>${escapeHtml(line.slice(2))}</blockquote>`;
+    if (line.startsWith("[")) {
+      const match = line.match(/^\- \[([^\]]+)\]\((https:\/\/[^)]+)\)$/);
+      return match ? `<p><a href="${match[2]}" target="_blank" rel="noreferrer">${escapeHtml(match[1])} ↗</a></p>` : "";
+    }
+    if (line.startsWith("- ")) return `<ul><li>${formatInline(line.slice(2))}</li></ul>`;
+    if (!line.trim()) return "";
+    return `<p>${formatInline(line)}</p>`;
+  }).join("");
+}
+
+function formatInline(text) {
+  return escapeHtml(text).replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
+function escapeHtml(text) {
+  return text.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 }
