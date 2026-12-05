@@ -43,3 +43,9 @@ next-env.d.ts
 # Local secrets
 .env.local
 .env.*.local
+
+# Firebase service account keys
+orang-gabut-5d88e-firebase-adminsdk-*.json
+**/node_modules/
+**/.next/
+.firebase/

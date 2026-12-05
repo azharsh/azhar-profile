@@ -4,11 +4,12 @@ import crypto from "node:crypto";
 const projectId = process.env.FIREBASE_PROJECT_ID || "orang-gabut-5d88e";
 const b64 = (value) => Buffer.from(value).toString("base64url");
 function serviceAccount() {
-  if (!process.env.FIREBASE_SERVICE_ACCOUNT_JSON) throw new Error("FIREBASE_SERVICE_ACCOUNT_JSON belum dikonfigurasi.");
-  return JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
+  if (!process.env.APP_SERVICE_ACCOUNT_JSON) return null;
+  return JSON.parse(process.env.APP_SERVICE_ACCOUNT_JSON);
 }
 async function googleAccessToken() {
   const account = serviceAccount();
+  if (!account) throw new Error("APP_SERVICE_ACCOUNT_JSON belum dikonfigurasi.");
   const now = Math.floor(Date.now() / 1000);
   const header = b64(JSON.stringify({ alg: "RS256", typ: "JWT" }));
   const claim = b64(JSON.stringify({ iss: account.client_email, scope: "https://www.googleapis.com/auth/datastore", aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600 }));

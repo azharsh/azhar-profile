@@ -1,0 +1,13 @@
+{
+  "projects": {
+    "default": "orang-gabut-5d88e"
+  },
+  "targets": {
+    "orang-gabut-5d88e": {
+      "hosting": {
+        "static": ["orang-gabut-5d88e"],
+        "standalone": ["orang-gabut-5d88e"]
+      }
+    }
+  }
+}
