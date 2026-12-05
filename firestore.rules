@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create, update, delete: if false;
+    }
+    match /courseProgress/{progressId} { allow read: if request.auth != null && resource.data.userId == request.auth.uid; allow write: if false; }
+    match /orders/{orderId} { allow read, write: if false; }
+    match /payments/{orderId} { allow read, write: if false; }
+    match /tutorRegistrations/{registrationId} { allow read, write: if false; }
+    match /tutorSubmissionLimits/{limitId} { allow read, write: if false; }
+    match /courseAccess/{accessId} { allow read: if request.auth != null && resource.data.userId == request.auth.uid; allow write: if false; }
+    match /privateTutorRegistrations/{registrationId} { allow read, write: if false; }
+  }
+}

@@ -255,6 +255,48 @@ export default function Home() {
             </a>
 
             <Link
+              href="/kursus"
+              style={{
+                padding: "14px 24px",
+                borderRadius: 999,
+                border: "1px solid rgba(103,232,249,0.45)",
+                color: "#cffafe",
+                textDecoration: "none",
+                fontWeight: 800,
+              }}
+            >
+              Next Js + Firebase Course
+            </Link>
+
+            <Link
+              href="/courses/flutter-firebase-ai"
+              style={{
+                padding: "14px 24px",
+                borderRadius: 999,
+                border: "1px solid rgba(103,232,249,0.45)",
+                color: "#cffafe",
+                textDecoration: "none",
+                fontWeight: 800,
+              }}
+            >
+              Flutter + Firebase Course
+            </Link>
+
+            <Link
+              href="/privatetutor"
+              style={{
+                padding: "14px 24px",
+                borderRadius: 999,
+                border: "1px solid rgba(196,181,253,0.5)",
+                color: "#ede9fe",
+                textDecoration: "none",
+                fontWeight: 800,
+              }}
+            >
+              Private Tutoring
+            </Link>
+
+            <Link
               href="/projects"
               style={{
                 padding: "14px 24px",

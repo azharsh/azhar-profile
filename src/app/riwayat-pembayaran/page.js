@@ -1,0 +1,1 @@
+import Link from"next/link";export default function PaymentHistory(){return <main style={{padding:40,fontFamily:"Arial,sans-serif"}}><h1>Riwayat pembayaran</h1><p>Riwayat transaksi Anda tersedia di dashboard akun.</p><Link href="/dashboard">Buka dashboard</Link></main>}

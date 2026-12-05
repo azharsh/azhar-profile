@@ -34,6 +34,15 @@ const kinoraProject = {
   slug: "kinora",
 };
 
+const arcaniumProject = {
+  name: "Arcanium",
+  description:
+    "An AI-powered Tarot reading platform for self-discovery and reflection. Explore 78 Tarot cards, get personalized AI interpretations, and document your journey in a personal Tarot journal.",
+  logo: "https://ik.imagekit.io/dsnojmqf9/Mystical%20Golden%20A%20Icon.png?updatedAt=1796115086479",
+  url: "https://arcanum-fbc53.web.app/",
+  slug: "arcanium",
+};
+
 export default function ProjectsPage() {
   const [projects, setProjects] = useState([]);
   const [status, setStatus] = useState("loading");
@@ -49,6 +58,16 @@ export default function ProjectsPage() {
         if (!kinoraSnapshot.exists()) {
           await setDoc(kinoraRef, {
             ...kinoraProject,
+            createdAt: new Date(),
+          });
+        }
+
+        const arcaniumRef = doc(db, "project", "arcanium");
+        const arcaniumSnapshot = await getDoc(arcaniumRef);
+
+        if (!arcaniumSnapshot.exists()) {
+          await setDoc(arcaniumRef, {
+            ...arcaniumProject,
             createdAt: new Date(),
           });
         }
