@@ -265,7 +265,7 @@ export default function Home() {
                 fontWeight: 800,
               }}
             >
-              Next Js + Firebase Course
+              Modern Web Development dengan AI
             </Link>
 
             <Link
@@ -279,7 +279,7 @@ export default function Home() {
                 fontWeight: 800,
               }}
             >
-              Flutter + Firebase Course
+              Modern App Development dengan AI
             </Link>
 
             <Link
