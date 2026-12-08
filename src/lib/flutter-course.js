@@ -1,6 +1,7 @@
 import { COURSE, formatPrice } from "@/lib/course";
 
 const modules = [
+  ["Instalasi dan Setup Project Flutter", ["Instal VS Code, Flutter SDK, Android Studio, emulator, dan login Codex", "Buat project Flutter baru dan setup Firebase untuk aplikasi"]],
   ["Fondasi Mobile Modern dan Workflow AI", ["Flutter, Dart, platform target, dan arsitektur aplikasi lintas platform", "Menentukan pengguna, kebutuhan CatSpot, fitur MVP, dan workflow AI bertahap"]],
   ["Setup Flutter dan Perangkat Kerja", ["Memasang Flutter SDK, Android Studio, VS Code, dan Git sesuai platform", "Membaca flutter doctor, mengonfigurasi emulator, dan menjalankan aplikasi contoh"]],
   ["Dasar Dart untuk Aplikasi", ["Variabel, tipe data, fungsi, kondisi, perulangan, dan class", "Null safety, Future/async-await, koleksi, dan parsing JSON"]],
@@ -24,7 +25,7 @@ export const FLUTTER_COURSE = {
   price: COURSE.price,
   currency: "IDR",
   freePercent: 50,
-  freeModuleCount: 7,
+  freeModuleCount: 8,
   instructor: { name: "Azhar S", bio: "Full Stack Engineer dengan pengalaman mengembangkan aplikasi mobile, web, dan produk digital." },
   objectives: ["Memahami alur kerja membangun aplikasi mobile dengan Flutter dan AI", "Menghubungkan aplikasi dengan Firebase Authentication, Firestore, dan Storage", "Mengintegrasikan Google Maps dan menyiapkan keamanan aplikasi", "Menguji, membangun APK, dan mengerjakan proyek CatSpot"],
   benefits: ["Ramah untuk pemula", "Alur kerja dibantu AI coding agent", "Latihan membangun aplikasi nyata", "Akses permanen setelah pembelian terverifikasi"],
@@ -52,12 +53,12 @@ export const FLUTTER_COURSE = {
     ["Apakah harus bisa coding?", "Tidak. Course ini dirancang agar pemula dapat mengikuti alur kerja dengan bantuan AI coding agent. Anda tetap akan belajar memahami dan memeriksa hasilnya."],
     ["AI apa yang digunakan?", "Materi dirancang untuk OpenAI Codex atau Claude Code. Ketersediaan produk AI mengikuti akun dan layanan masing-masing."],
     ["Apakah harga course sudah tersedia?", formatPrice()],
-    ["Kapan materi premium terbuka?", "Modul 1–7 tersedia sebagai preview. Modul 8–14 terbuka setelah pembayaran diverifikasi oleh notifikasi server Midtrans."],
+    ["Kapan materi premium terbuka?", "Modul setup dan 1–7 tersedia sebagai preview. Modul 8–14 terbuka setelah pembayaran diverifikasi oleh notifikasi server Midtrans."],
   ],
 };
 
 export function isFlutterLessonFree(moduleIndex, _lessonIndex) {
-  return moduleIndex < FLUTTER_COURSE.freeModuleCount;
+  return moduleIndex === 0 || moduleIndex < FLUTTER_COURSE.freeModuleCount;
 }
 
 export function getFlutterLesson(slug) {

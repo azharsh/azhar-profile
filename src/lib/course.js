@@ -1,4 +1,5 @@
 const moduleContent = [
+  ["Instalasi dan Setup Project Next.js", ["Instal VS Code, Node.js LTS, Git, dan login Codex di VS Code", "Buat project Next.js, jalankan lokal, dan hubungkan Firebase"]],
   ["Fondasi Web dan Alur Kerja dengan AI", ["Frontend, backend, database, dan perjalanan sebuah halaman web", "Ruang lingkup portal berita, pengguna, fitur inti, dan alur kerja AI"]],
   ["AI Coding Assistant dan Prompt Engineering", ["Memilih Codex atau Claude Code serta menyusun prompt berkonteks", "Master prompt, tugas bertahap, review perubahan, dan penggunaan AI yang aman"]],
   ["Menyiapkan Perangkat Development", ["Memasang VS Code, Node.js, npm, Git, dan memeriksa versinya", "GitHub, coding assistant, terminal, dan diagnosis environment"]],
@@ -38,5 +39,5 @@ export const COURSE = {
   },
 };
 
-export const isFreeLesson = (moduleIndex, lessonIndex) => moduleIndex * 2 + lessonIndex < Math.round(24 * COURSE.freePercent / 100);
+export const isFreeLesson = (moduleIndex, lessonIndex) => moduleIndex === 0 || moduleIndex * 2 + lessonIndex - 2 < Math.round(24 * COURSE.freePercent / 100);
 export const formatPrice = (amount = COURSE.price) => Number.isFinite(Number(amount)) && Number(amount) > 0 ? new Intl.NumberFormat("id-ID", { style: "currency", currency: COURSE.currency, maximumFractionDigits: 0 }).format(Number(amount)) : "Harga belum ditentukan";

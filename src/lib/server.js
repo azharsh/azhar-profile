@@ -4,8 +4,9 @@ import crypto from "node:crypto";
 const projectId = process.env.FIREBASE_PROJECT_ID || "orang-gabut-5d88e";
 const b64 = (value) => Buffer.from(value).toString("base64url");
 function serviceAccount() {
-  if (!process.env.APP_SERVICE_ACCOUNT_JSON) return null;
-  return JSON.parse(process.env.APP_SERVICE_ACCOUNT_JSON);
+  const raw = process.env.APP_SERVICE_ACCOUNT_JSON || process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+  if (!raw) return null;
+  return JSON.parse(raw);
 }
 async function googleAccessToken() {
   const account = serviceAccount();

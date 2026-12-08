@@ -1,4 +1,36 @@
 import crypto from "node:crypto";
-import {NextResponse} from "next/server";import {firestore} from "@/lib/server";
-const emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;const phoneOk=/^[+\d][\d\s().-]{7,19}$/;
-export async function POST(request){try{const data=await request.json();const name=String(data.name||"").trim();const phone=String(data.phone||"").trim();const email=String(data.email||"").trim();if(name.length<2||name.length>100||!emailOk.test(email)||!phoneOk.test(phone))return NextResponse.json({error:"Mohon periksa nama, email, dan nomor WhatsApp Anda."},{status:400});if(!process.env.RESEND_API_KEY||!process.env.TUTOR_FROM_EMAIL)return NextResponse.json({error:"Formulir belum tersedia. Layanan email belum dikonfigurasi."},{status:503});const registrationId=crypto.randomUUID();const createdAt=new Date();await firestore("PATCH",`/privateTutorRegistrations/${registrationId}`,{name,phone,email,topic:String(data.topic||"").slice(0,1000),experience:String(data.experience||"").slice(0,1000),status:"new",createdAt});const emailResult=await fetch("https://api.resend.com/emails",{method:"POST",headers:{authorization:`Bearer ${process.env.RESEND_API_KEY}`,"content-type":"application/json"},body:JSON.stringify({from:process.env.TUTOR_FROM_EMAIL,to:[process.env.TUTOR_NOTIFICATION_EMAIL||"azharshd2@gmail.com"],subject:`New Private Tutoring Registration - ${name}`,text:`A new student has registered for private tutoring.\n\nStudent Information:\n\nName: ${name}\nPhone / WhatsApp: ${phone}\nEmail: ${email}\nLearning Topic: ${data.topic||"-"}\nProgramming Experience: ${data.experience||"-"}\n\nRegistration Date: ${createdAt.toISOString()}\n\nPlease contact the student to discuss scheduling and tutoring details.`})});if(!emailResult.ok)return NextResponse.json({error:"Pendaftaran tersimpan, tetapi email notifikasi belum berhasil dikirim. Silakan hubungi kami melalui email."},{status:502});return NextResponse.json({ok:true,message:"Pendaftaran berhasil. Kami akan menghubungi Anda melalui email."});}catch{return NextResponse.json({error:"Pendaftaran belum dapat diproses. Silakan coba kembali."},{status:500})}}
+import { NextResponse } from "next/server";
+import { firestore } from "@/lib/server";
+
+const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function normalizePhone(value) {
+  const phone = String(value || "").trim();
+  const digits = phone.replace(/\D/g, "");
+  if (!/^[+\d(]/.test(phone) || digits.length < 8 || digits.length > 15) return null;
+  return phone;
+}
+
+export async function POST(request) {
+  try {
+    const data = await request.json();
+    const name = String(data.name || "").trim();
+    const phone = normalizePhone(data.phone);
+    const email = String(data.email || "").trim().toLowerCase();
+    const topic = String(data.topic || "").trim().slice(0, 1000);
+    const experience = String(data.experience || "").trim().slice(0, 1000);
+
+    if (name.length < 2 || name.length > 100) return NextResponse.json({ error: "Nama harus berisi 2 sampai 100 karakter." }, { status: 400 });
+    if (!phone) return NextResponse.json({ error: "Nomor WhatsApp harus berisi 8 sampai 15 digit. Format +62, 08, spasi, tanda kurung, atau strip diperbolehkan." }, { status: 400 });
+    if (!emailOk.test(email)) return NextResponse.json({ error: "Masukkan alamat email yang valid." }, { status: 400 });
+
+    const registrationId = crypto.randomUUID();
+    await firestore("PATCH", `/privateTutorRegistrations/${registrationId}`, {
+      name, phone, email, topic, experience, status: "new", createdAt: new Date(),
+    });
+
+    return NextResponse.json({ ok: true, message: "Pendaftaran berhasil tersimpan. Kami akan meninjau data Anda dan menghubungi melalui email atau WhatsApp." });
+  } catch (error) {
+    console.error("Tutor registration could not be saved", error);
+    return NextResponse.json({ error: "Pendaftaran belum dapat disimpan. Silakan coba kembali." }, { status: 500 });
+  }
+}

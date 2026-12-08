@@ -12,7 +12,7 @@ async function allowed(key, now) {
   const prior = (document.values.timestamps || []).map(Number).filter((time) => now - time < WINDOW_MS);
   if (prior.length >= MAX_SUBMISSIONS) return false;
   try { await firestoreBatchSet([{ path, data: { timestamps: [...prior.map(String), String(now)], updatedAt: new Date(now) } }]); }
-  catch { return false; }
+  catch { throw new Error("RATE_LIMIT_STORE_UNAVAILABLE"); }
   return true;
 }
 export async function POST(request) {
@@ -25,27 +25,17 @@ export async function POST(request) {
     if (name.length < 2 || name.length > 100 || !phonePattern.test(phone) || !emailPattern.test(email)) return NextResponse.json({ error: "Periksa nama, nomor telepon, dan alamat email Anda." }, { status: 400 });
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
     const bucket = crypto.createHash("sha256").update(`${ip}:${email}`).digest("hex");
-    if (!(await allowed(bucket, Date.now()))) return NextResponse.json({ error: "Batas pendaftaran tercapai. Coba lagi dalam satu jam." }, { status: 429 });
-    const apiKey = process.env.RESEND_API_KEY;
-    const from = process.env.EMAIL_FROM || process.env.TUTOR_FROM_EMAIL;
-    if (!apiKey || !from) return NextResponse.json({ error: "Formulir belum tersedia. Email pengirim belum dikonfigurasi." }, { status: 503 });
+    let isAllowed;
+    try { isAllowed = await allowed(bucket, Date.now()); }
+    catch { return NextResponse.json({ error: "Layanan pendaftaran sedang bermasalah. Silakan coba kembali beberapa saat lagi." }, { status: 503 }); }
+    if (!isAllowed) return NextResponse.json({ error: "Batas pendaftaran tercapai. Coba lagi dalam satu jam." }, { status: 429 });
     const registrationId = crypto.randomUUID();
     const createdAt = new Date();
     const registration = { name, phone, email, message, status: "new", courseId: "flutter-firebase-ai", createdAt };
     await firestore("PATCH", `/tutorRegistrations/${registrationId}`, registration);
-    const emailResponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
-      body: JSON.stringify({
-        from,
-        to: [process.env.TUTOR_NOTIFICATION_EMAIL || "azharshd2@gmail.com"],
-        subject: "New Private Tutor Registration - Flutter & Firebase Course",
-        text: `New private tutoring registration.\n\nStudent Information:\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nMessage: ${message || "-"}\n\nRegistration Date: ${createdAt.toISOString()}\n\nPlease contact this student for private tutoring arrangements.`,
-      }),
-    });
-    if (!emailResponse.ok) return NextResponse.json({ error: "Pendaftaran tersimpan, tetapi email notifikasi gagal dikirim. Silakan hubungi azharshd2@gmail.com." }, { status: 502 });
-    return NextResponse.json({ ok: true, message: "Pendaftaran berhasil. Saya akan menghubungi Anda untuk membahas bimbingan." });
-  } catch {
+    return NextResponse.json({ ok: true, message: "Pendaftaran berhasil tersimpan. Saya akan meninjau data Anda dan menghubungi melalui email atau WhatsApp." });
+  } catch (error) {
+    console.error("Flutter tutor registration could not be saved", error);
     return NextResponse.json({ error: "Pendaftaran belum dapat diproses. Silakan coba kembali." }, { status: 500 });
   }
 }
